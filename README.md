@@ -1,4 +1,4 @@
-# 🛡️ SecureAI Guardian — Production-Grade AI Interview Platform
+# SecureAI Guardian — Production-Grade AI Interview Platform
 
 <div align="center">
 
@@ -24,21 +24,21 @@
 
 ---
 
-## ✨ Features
+## Features
 
-### 🧠 Adaptive AI Interviewing (Groq · Llama 3.3 70B)
+### Adaptive AI Interviewing (Groq · Llama 3.3 70B)
 - Dynamically generates the **next question based on your previous answer** — if you're confident and technically deep, the difficulty increases; if you seem stressed or uncertain, it eases off
 - Covers 8 role-specific topic areas (ML Fundamentals, LLMs & GenAI, RAG, MLOps, AI Security, etc.)
 - Supports 4 job roles × 3 experience levels = 12 unique interview tracks
 
-### 📊 Real-Time Sentiment Analysis (VADER + Domain Scoring)
+### Real-Time Sentiment Analysis (VADER + Domain Scoring)
 - **Confidence score** — detects first-person ownership language vs. hedge words
 - **Technical Depth** — matches against 60+ domain-specific keywords (PyTorch, LangChain, RAG, etc.)
 - **Clarity score** — evaluates sentence structure and word count
 - **Emotional Tone** — maps VADER compound score to 5 emotional states with emoji
 - All metrics update live after every answer submission
 
-### 🔒 Multi-Layer AI Security (OWASP LLM Top 10 aligned)
+### Multi-Layer AI Security (OWASP LLM Top 10 aligned)
 | Threat | Detection Method | OWASP Reference |
 |---|---|---|
 | Prompt Injection | 13 regex patterns | LLM01 |
@@ -50,7 +50,7 @@
 - Malicious inputs are **blocked before reaching the LLM**
 - LLM outputs are **scanned before reaching the user**
 
-### 📈 Comprehensive Performance Report
+### Comprehensive Performance Report
 - Animated score ring (0–100)
 - Performance trajectory chart (score + sentiment over time)
 - Topic coverage badges
@@ -59,7 +59,7 @@
 
 ---
 
-## 🏗️ Architecture
+## Architecture
 
 ```
 User Input
@@ -90,7 +90,7 @@ Input → [Security Gate] → [VADER Sentiment] → [Groq Evaluation + Next Q] �
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 | Layer | Technology | Purpose |
 |---|---|---|
@@ -104,7 +104,7 @@ Input → [Security Gate] → [VADER Sentiment] → [Groq Evaluation + Next Q] �
 
 ---
 
-## ⚡ Quick Start
+## Quick Start
 
 ### Prerequisites
 - Python 3.10+
@@ -246,34 +246,5 @@ The sentiment engine combines two approaches:
 2. **Domain keyword matching** — 60+ AI/ML-specific terms weighted to detect technical depth independent of emotional tone
 
 This means an answer like *"The loss function converges via gradient descent"* scores high on Technical Depth even if VADER sees it as neutral.
-
 ---
 
-## 🎯 Roles Supported
-
-| Role | Topic Areas |
-|---|---|
-| AI/ML Engineer | ML Fundamentals, Deep Learning, LLMs, RAG, MLOps, AI Security, Python Frameworks, Model Evaluation |
-| Data Scientist | Statistics, EDA, Feature Engineering, A/B Testing, Visualization, SQL, Communication |
-| MLOps Engineer | CI/CD for ML, Docker/K8s, Model Monitoring, Feature Stores, Cloud Platforms, DVC |
-| Data Engineer | Pipeline Architecture, SQL/NoSQL, Spark, ETL/ELT, Streaming, Airflow, Data Modeling |
-
----
-
-## 🤝 Contributing
-
-Pull requests are welcome. For major changes, open an issue first.
-
----
-
-## 📄 License
-
-MIT License — free to use, modify and distribute.
-
----
-
-<div align="center">
-Built with ❤️ by <a href="https://github.com/SuprajaPayyavula721">Supraja Payyavula</a>
-<br/>
-<sub>Powered by Groq · FastAPI · VADER · OWASP</sub>
-</div>
