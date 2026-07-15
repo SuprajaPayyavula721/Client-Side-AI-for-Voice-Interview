@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecureAI Guardian — AI Interview Platform</title>
+  <meta name="description" content="Production-grade AI interview platform with real-time sentiment analysis, adaptive questions, and AI security guardrails powered by Groq LLM." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════
+     SCREEN 1 — SETUP
+═════════════════════════════════════════════════════════════ -->
+<div id="screen-setup" class="screen active">
+  <div class="particles" id="particles"></div>
+  <div class="setup-wrapper">
+    <div class="setup-card glass">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="url(#g1)" stroke-width="2"/><path d="M10 16l4 4 8-8" stroke="url(#g2)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g1" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#06b6d4"/></linearGradient><linearGradient id="g2" x1="10" y1="12" x2="22" y2="22" gradientUnits="userSpaceOnUse"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
+        </div>
+        <div>
+          <h1 class="brand-name">SecureAI Guardian</h1>
+          <p class="brand-tagline">AI Interview Platform · Secured · Sentiment-Aware</p>
+        </div>
+      </div>
+
+      <div class="setup-form">
+        <div class="field-group">
+          <label class="field-label">Your Name</label>
+          <input type="text" id="candidate-name" class="field-input" placeholder="e.g. Supraja Payyavula" autocomplete="off" />
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Target Role</label>
+          <div class="option-grid" id="role-grid">
+            <button class="option-btn selected" data-value="AI/ML Engineer">
+              <span class="opt-icon">🤖</span><span>AI/ML Engineer</span>
+            </button>
+            <button class="option-btn" data-value="Data Scientist">
+              <span class="opt-icon">📊</span><span>Data Scientist</span>
+            </button>
+            <button class="option-btn" data-value="MLOps Engineer">
+              <span class="opt-icon">⚙️</span><span>MLOps Engineer</span>
+            </button>
+            <button class="option-btn" data-value="Data Engineer">
+              <span class="opt-icon">🔧</span><span>Data Engineer</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label">Experience Level</label>
+          <div class="option-grid level-grid" id="level-grid">
+            <button class="option-btn" data-value="junior">
+              <span class="opt-icon">🌱</span><span>Junior</span><small>0–2 yrs</small>
+            </button>
+            <button class="option-btn selected" data-value="mid">
+              <span class="opt-icon">🚀</span><span>Mid-Level</span><small>3–5 yrs</small>
+            </button>
+            <button class="option-btn" data-value="senior">
+              <span class="opt-icon">⭐</span><span>Senior</span><small>5+ yrs</small>
+            </button>
+          </div>
+        </div>
+
+        <button id="start-btn" class="btn-primary" onclick="startInterview()">
+          <span id="start-btn-text">Begin Interview</span>
+          <div class="btn-spinner hidden" id="start-spinner"></div>
+        </button>
+
+        <div class="feature-pills">
+          <span class="pill">🔒 AI Security</span>
+          <span class="pill">📈 Sentiment Analysis</span>
+          <span class="pill">🧠 Adaptive Questions</span>
+          <span class="pill">⚡ Groq-powered</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SCREEN 2 — INTERVIEW
+═════════════════════════════════════════════════════════════ -->
+<div id="screen-interview" class="screen">
+  <div class="interview-layout">
+
+    <!-- ── Left Sidebar ── -->
+    <aside class="sidebar glass">
+      <div class="sidebar-brand">
+        <div class="brand-icon sm">
+          <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="url(#g1b)" stroke-width="2"/><path d="M10 16l4 4 8-8" stroke="url(#g2b)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g1b" x1="2" y1="2" x2="30" y2="30"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#06b6d4"/></linearGradient><linearGradient id="g2b" x1="10" y1="12" x2="22" y2="22"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
+        </div>
+        <span class="sidebar-title">SecureAI</span>
+      </div>
+
+      <div class="progress-section">
+        <div class="progress-ring-wrap">
+          <svg class="progress-ring" width="90" height="90" viewBox="0 0 90 90">
+            <circle class="ring-track" cx="45" cy="45" r="38" />
+            <circle class="ring-fill" id="progress-ring-fill" cx="45" cy="45" r="38"
+              stroke-dasharray="238.76" stroke-dashoffset="238.76" />
+          </svg>
+          <div class="ring-label">
+            <span id="q-current">0</span>/<span id="q-total">8</span>
+          </div>
+        </div>
+        <p class="progress-text">Questions</p>
+      </div>
+
+      <div class="sidebar-section">
+        <h4 class="sidebar-section-title">📌 Session</h4>
+        <div class="session-info">
+          <div class="info-row"><span class="info-key">Candidate</span><span class="info-val" id="sb-name">—</span></div>
+          <div class="info-row"><span class="info-key">Role</span><span class="info-val" id="sb-role">—</span></div>
+          <div class="info-row"><span class="info-key">Level</span><span class="info-val" id="sb-level">—</span></div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h4 class="sidebar-section-title">🗺️ Topics Covered</h4>
+        <div class="topics-list" id="topics-list">
+          <span class="topic-empty">None yet</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h4 class="sidebar-section-title">🛡️ Security Status</h4>
+        <div class="security-badge safe" id="security-badge">
+          <span class="shield-icon">🛡️</span>
+          <div>
+            <div class="security-badge-title" id="security-title">All Clear</div>
+            <div class="security-badge-sub" id="security-events-count">0 events detected</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <h4 class="sidebar-section-title">📊 Avg Score</h4>
+        <div class="avg-score-display">
+          <span class="avg-score-value" id="avg-score">—</span>
+          <span class="avg-score-label">/ 100</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ── Main Chat ── -->
+    <main class="chat-area">
+      <div class="chat-header">
+        <div class="chat-status">
+          <div class="status-dot pulse"></div>
+          <span id="chat-header-label">Interview in progress…</span>
+        </div>
+        <button class="btn-secondary sm" onclick="requestReport()">End &amp; Get Report</button>
+      </div>
+
+      <div class="messages" id="messages">
+        <!-- Messages injected here -->
+      </div>
+
+      <div class="input-area">
+        <div class="input-wrapper">
+          <textarea
+            id="answer-input"
+            class="answer-textarea"
+            placeholder="Type your answer here… Be specific, use examples from your experience."
+            rows="3"
+            onkeydown="handleKeydown(event)"
+          ></textarea>
+          <div class="input-meta">
+            <span class="word-count" id="word-count">0 words</span>
+            <span class="input-hint">Shift+Enter for new line · Enter to submit</span>
+          </div>
+        </div>
+        <button id="submit-btn" class="btn-primary submit-btn" onclick="submitAnswer()">
+          <span id="submit-text">Submit Answer</span>
+          <div class="btn-spinner hidden" id="submit-spinner"></div>
+        </button>
+      </div>
+    </main>
+
+    <!-- ── Right Analytics Panel ── -->
+    <aside class="analytics-panel glass">
+      <h3 class="panel-title">⚡ Live Analysis</h3>
+
+      <div class="sentiment-meters">
+        <div class="meter-item">
+          <div class="meter-header">
+            <span class="meter-label">Confidence</span>
+            <span class="meter-val" id="m-confidence">—</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill confidence" id="mf-confidence" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="meter-item">
+          <div class="meter-header">
+            <span class="meter-label">Technical Depth</span>
+            <span class="meter-val" id="m-depth">—</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill depth" id="mf-depth" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="meter-item">
+          <div class="meter-header">
+            <span class="meter-label">Clarity</span>
+            <span class="meter-val" id="m-clarity">—</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill clarity" id="mf-clarity" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="meter-item">
+          <div class="meter-header">
+            <span class="meter-label">Answer Quality</span>
+            <span class="meter-val" id="m-quality">—</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill quality" id="mf-quality" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tone-card" id="tone-card">
+        <div class="tone-icon" id="tone-icon">😐</div>
+        <div class="tone-info">
+          <div class="tone-label">Emotional Tone</div>
+          <div class="tone-value" id="tone-value">Awaiting response…</div>
+        </div>
+      </div>
+
+      <div class="detail-line" id="detail-line">—</div>
+
+      <div class="score-history-section">
+        <h4 class="section-sub-title">📈 Score Trend</h4>
+        <canvas id="trend-canvas" width="200" height="80"></canvas>
+      </div>
+
+      <div class="strength-section" id="strength-section" style="display:none">
+        <h4 class="section-sub-title">✅ Last Answer</h4>
+        <div id="strengths-list" class="tag-list"></div>
+        <div id="improve-list" class="tag-list improve"></div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     SCREEN 3 — REPORT
+═════════════════════════════════════════════════════════════ -->
+<div id="screen-report" class="screen">
+  <div class="report-wrapper">
+    <div class="report-header">
+      <div class="brand-icon">
+        <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" stroke="url(#g1c)" stroke-width="2"/><path d="M10 16l4 4 8-8" stroke="url(#g2c)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="g1c" x1="2" y1="2" x2="30" y2="30"><stop stop-color="#818cf8"/><stop offset="1" stop-color="#06b6d4"/></linearGradient><linearGradient id="g2c" x1="10" y1="12" x2="22" y2="22"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs></svg>
+      </div>
+      <div>
+        <h1 class="report-title">Interview Complete</h1>
+        <p class="report-subtitle" id="rpt-subtitle">Generating your report…</p>
+      </div>
+      <button class="btn-secondary" onclick="restartInterview()">Start New Interview</button>
+    </div>
+
+    <div class="report-grid">
+      <!-- Score Card -->
+      <div class="rpt-card glass score-card-big">
+        <div class="big-ring-wrap">
+          <svg class="big-ring" width="140" height="140" viewBox="0 0 140 140">
+            <circle class="ring-track" cx="70" cy="70" r="58" stroke-width="10"/>
+            <circle class="ring-fill" id="rpt-ring" cx="70" cy="70" r="58"
+              stroke-dasharray="364.42" stroke-dashoffset="364.42" stroke-width="10"/>
+          </svg>
+          <div class="big-ring-label">
+            <span id="rpt-score-val">0</span>
+            <small>/ 100</small>
+          </div>
+        </div>
+        <div class="score-card-info">
+          <div class="performance-badge" id="rpt-perf-badge">—</div>
+          <div class="hire-rec" id="rpt-hire-rec">—</div>
+        </div>
+      </div>
+
+      <!-- Feedback Card -->
+      <div class="rpt-card glass feedback-card">
+        <h3 class="rpt-card-title">📋 Overall Feedback</h3>
+        <p id="rpt-feedback" class="rpt-feedback-text">Loading…</p>
+        <div class="rpt-divider"></div>
+        <h4 class="rpt-card-sub">💡 Next Steps</h4>
+        <p id="rpt-next-steps" class="rpt-next-steps-text"></p>
+      </div>
+
+      <!-- Strengths Card -->
+      <div class="rpt-card glass strengths-card">
+        <h3 class="rpt-card-title">✅ Strengths</h3>
+        <ul id="rpt-strengths" class="rpt-list strengths"></ul>
+        <h3 class="rpt-card-title mt">🎯 Areas to Improve</h3>
+        <ul id="rpt-improvements" class="rpt-list improve"></ul>
+      </div>
+
+      <!-- Trajectory Chart -->
+      <div class="rpt-card glass chart-card">
+        <h3 class="rpt-card-title">📊 Performance Trajectory</h3>
+        <canvas id="rpt-chart" width="380" height="160"></canvas>
+        <div class="chart-legend">
+          <span class="legend-item score-legend">● Score</span>
+          <span class="legend-item sentiment-legend">● Sentiment</span>
+        </div>
+      </div>
+
+      <!-- Topics Card -->
+      <div class="rpt-card glass topics-card">
+        <h3 class="rpt-card-title">🗺️ Topics Covered</h3>
+        <div id="rpt-topics" class="topics-grid"></div>
+        <div class="rpt-divider"></div>
+        <div class="meta-row">
+          <div class="meta-item"><div class="meta-val" id="rpt-q-count">0</div><div class="meta-label">Questions</div></div>
+          <div class="meta-item"><div class="meta-val sec" id="rpt-sec-events">0</div><div class="meta-label">Security Events</div></div>
+          <div class="meta-item"><div class="meta-val" id="rpt-role-val">—</div><div class="meta-label">Role</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
